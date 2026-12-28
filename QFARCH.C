@@ -54,7 +54,7 @@ void ShowArchiveFormats(void)
    for (iEntry = 0; iEntry < sizeof(archiveSearch) / sizeof(archiveSearch[0]); iEntry++)
       printf("   .%-3s  %s\n", archiveSearch[iEntry].pszExtension,
              archiveSearch[iEntry].pszDescription);
-   puts("ZIP64, split archives, newer LZH/LZS headers, RAR5, and compressed TAR are unsupported.");
+   puts("\nZIP64, split archives, newer LZH/LZS headers, RAR5, and compressed TAR are unsupported.");
 }
 
 uint16_t ReadWord(const unsigned char *pbyData)
