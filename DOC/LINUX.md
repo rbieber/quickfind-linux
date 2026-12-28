@@ -28,7 +28,7 @@ Address and undefined-behavior checks:
 
 ```sh
 cmake -S . -B build-sanitize -DCMAKE_C_COMPILER=clang \
-      -DCMAKE_BUILD_TYPE=Debug -DQF_ENABLE_SANITIZERS=ON
+      -DCMAKE_BUILD_TYPE=Debug -DQF_ENABLE_SANITIZERS=ON -DQF_BUILD_PACKAGE=OFF
 cmake --build build-sanitize
 ctest --test-dir build-sanitize --output-on-failure
 ```

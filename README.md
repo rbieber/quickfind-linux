@@ -21,6 +21,39 @@ ctest --test-dir build --output-on-failure
 ./build/qf --help
 ```
 
+On Omarchy/Arch, the normal build also uses `makepkg` to produce
+`build/packages/quickfind-linux-VERSION-1-ARCH.pkg.tar.zst`. Install it with
+`sudo pacman -U build/packages/quickfind-linux-*.pkg.tar.zst`, then use `man qf`.
+The private package installs `/usr/local/bin/qf` and
+`/usr/local/man/man1/qf.1.gz` (via Arch's `/usr/local/share/man` symlink).
+Remove it with
+`sudo pacman -R quickfind-linux` (also documented in the manual).
+The executable, manual, and package versions all come from `project(VERSION)`
+in `CMakeLists.txt`.
+
+Package builds require the Arch `base-devel` tools and run as a regular user.
+On other distributions packaging defaults to off; use `-DQF_BUILD_PACKAGE=OFF`
+to disable it explicitly, including for sanitizer builds. A standalone CMake
+installation also installs the generated manual under the chosen prefix.
+To test package installation, manual lookup, searching, reinstallation, and
+removal in a disposable Arch container:
+
+```sh
+bash tests/test_package.sh build/packages/quickfind-linux-*.pkg.tar.zst
+```
+
+This requires Docker access and downloads the `archlinux:base` image and its
+runtime updates. Set `QF_TEST_IMAGE` to use a different Arch test image.
+To build, run both test suites, and copy the package, checksum, and its own
+README to `~/Dropbox/forkeith`, use the generated release script:
+
+```sh
+bash build/release-omarchy.sh
+```
+
+An optional directory argument changes the delivery destination. A failed test
+stops delivery. Check Dropbox sync status afterward with `dropbox-cli status`.
+
 Searches start in the current directory unless a directory is supplied. Quote
 wildcards. Linux options start with `-` or `--`; absolute directory paths are
 accepted without being mistaken for DOS switches. Matching preserves case by

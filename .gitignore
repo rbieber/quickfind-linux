@@ -11,3 +11,13 @@ __pycache__/
 /Makefile
 /Testing/
 /cmake_install.cmake
+/QFVERSION.H
+/qf.1
+/packages/
+/release-omarchy.sh
+/packaging/PKGBUILD
+/packaging/qf
+/packaging/qf.1
+/packaging/LICENSE
+/packaging/pkg/
+/packaging/src/

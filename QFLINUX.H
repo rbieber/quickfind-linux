@@ -18,7 +18,7 @@
 #include <time.h>
 #include <signal.h>
 
-#define VERSION "8.00-linux"
+#include "QFVERSION.H"
 #define TRUE 1
 #define FALSE 0
 #define COMPRESSED_ONLY 0x8000U

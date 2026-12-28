@@ -1,0 +1,5 @@
+// Generated from the CMake project version.
+#ifndef QFVERSION_H
+#define QFVERSION_H
+#define VERSION "@PROJECT_VERSION@"
+#endif

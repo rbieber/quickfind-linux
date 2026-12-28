@@ -1,0 +1,153 @@
+.TH QF 1 "" "Quick Find @PROJECT_VERSION@" "User Commands"
+.SH NAME
+qf \- find filenames and archive member names
+.SH SYNOPSIS
+.B qf
+.RI [ options ] " pattern " [ directory ]
+.SH DESCRIPTION
+Quick Find @PROJECT_VERSION@ recursively searches filenames, optionally including
+member names in supported archives without extracting their contents.
+The default search root is the current directory.
+Quote wildcard patterns so the shell does not expand them.
+The pattern matches a filename, not a pathname.
+Options can precede or follow the pattern.
+.PP
+Matching is case-sensitive by default.
+A star (*) matches zero or more bytes; a question mark (?) matches one byte.
+Bracket expressions and shell escaping are not supported.
+Names are preserved as UTF-8, but matching is byte-oriented.
+Hidden directories are skipped unless requested; hidden files can still match.
+An explicitly named hidden root is searched.
+Directory symlinks are never followed, and the search root cannot be a symlink.
+Traversal stays on the root filesystem unless requested otherwise.
+.SH OPTIONS
+.TP
+.BR \-a ", " \-\-all-drives
+Start at /.
+.TP
+.BR \-c ", " \-\-current
+Start in the current directory (the default).
+An explicit directory overrides both this option and \-a.
+Otherwise, the last of \-a and \-c wins.
+.TP
+.BR \-b ", " \-\-bare
+Omit banner, sizes, dates, and totals; retain directory and archive headings.
+.TP
+.BR \-cf ", " \-\-archives
+Search ordinary filenames and archive member names.
+.TP
+.BR \-co ", " \-\-archives-only
+Search only archive member names.
+The last of \-cf and \-co wins.
+.TP
+.BR \-e ", " \-\-formats
+Display supported archive formats and their limits, then exit.
+.TP
+.BR \-p ", " \-\-pause
+Pause terminal output every 24 lines. ESC quits.
+Pagination is disabled when standard output is not a terminal.
+.TP
+.BR \-t ", " \-\-totals
+Display per-directory totals in addition to overall totals.
+.TP
+.BR \-i ", " \-\-ignore-case
+Ignore ASCII letter case. This does not perform Unicode case folding.
+.TP
+.B \-\-dos-match
+Use case-insensitive DOS name/extension matching.
+An omitted extension defaults to *; * accepts the remainder of its component.
+For example, *.* also matches extensionless names.
+.TP
+.B \-\-cross-filesystems
+Descend into directories on other filesystem devices.
+.TP
+.BR \-h ", " \-\-hidden
+Search hidden directories too.
+.TP
+.BR \-? ", " \-\-help
+Display usage and archive format limits, then exit.
+Quote '\-?' to prevent shell wildcard expansion.
+.TP
+.B \-\-
+End option processing, allowing patterns that start with a hyphen.
+.PP
+Original short options are case-insensitive.
+Slash-prefixed DOS switches and historical deletion options are not accepted.
+Files are only searched and listed, never modified.
+.SH ARCHIVES
+Supported extensions are ARC, PAK, ZIP, ZOO, DWC, LZH, LZS, ARJ, CAB,
+RAR (RAR4), and uncompressed TAR (V7, USTAR, GNU, and PAX).
+Archive selection by extension is case-insensitive.
+Members match by basename, and listings retain stored paths where available.
+Archives inside archives are not searched.
+.PP
+ZIP64, split archives, RAR5, encrypted RAR headers, newer LZH header levels,
+ARJ dual-name headers, compressed TAR, and sparse TAR entries are unsupported.
+Use
+.B qf \-\-formats
+for format-specific limits.
+Reading metadata does not verify compressed file data or archive integrity.
+.SH OUTPUT
+Directory headings precede matching names, sizes, and modification timestamps.
+Archive headings end in /; their members are indented and marked with *.
+Control characters and invalid UTF-8 bytes are escaped for terminal safety.
+Matching members contribute their uncompressed sizes to totals.
+An archive that also matches as a disk file is counted separately in \-cf mode.
+.SH ENVIRONMENT
+.TP
+.B QF_OPT
+Whitespace-separated default options, processed before command-line options.
+Quoting and positional arguments are not supported; the value is never executed
+by a shell. Help, format display, and \-\- are not accepted here.
+.SH EXAMPLES
+.TP
+.B qf '*.c' ~/Projects
+Search C filenames below ~/Projects.
+.TP
+.B qf \-i \-cf '*.txt' ~/Downloads
+Search disk files and archive members, ignoring ASCII case.
+.TP
+.B qf \-\-dos-match \-co '*.DOC' ~/Archives
+Search only archive members using historical DOS matching.
+.SH EXIT STATUS
+.TP
+.B 0
+Search completed, including no matches.
+.TP
+.B 1
+Search, archive, or output error. Earlier matches may still have been printed.
+.TP
+.B 2
+Invalid arguments.
+.TP
+.B 128 + signal number
+Interrupted; 130 for Ctrl-C or pagination ESC, 143 for SIGTERM.
+.SH INSTALLATION
+On Omarchy or Arch Linux, install the generated package with:
+.PP
+.nf
+sudo pacman \-U quickfind-linux-@PROJECT_VERSION@-1-ARCH.pkg.tar.zst
+.fi
+.PP
+Replace ARCH with the package's architecture (for example, x86_64).
+The package installs qf in /usr/local/bin and this manual in
+/usr/local/man/man1 (also accessible through Arch's /usr/local/share/man
+symlink). The license is under
+/usr/share/licenses/quickfind-linux.
+.SH UNINSTALLATION
+Remove the pacman package and all of its installed files with:
+.PP
+.nf
+sudo pacman \-R quickfind-linux
+.fi
+.PP
+Searches do not create configuration or data files.
+For a manual CMake installation, remove the files recorded in that build's
+install_manifest.txt instead; pacman does not track manual installations.
+.SH AUTHORS
+Ronald C. Bieber wrote the original Quick Find.
+Spock (OpenAI Codex) implemented the native Linux port with Ron's direction
+and review. Distributed under the MIT License.
+.SH SEE ALSO
+.BR find (1),
+.BR pacman (8)

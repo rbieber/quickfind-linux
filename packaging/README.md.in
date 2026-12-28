@@ -1,0 +1,40 @@
+# Quick Find @PROJECT_VERSION@ for Omarchy / Arch Linux
+
+Run these commands from the directory containing the package:
+
+```sh
+sha256sum -c @QF_PACKAGE_NAME@.sha256
+sudo pacman -U @QF_PACKAGE_NAME@
+qf --help
+man qf
+```
+
+The package installs `/usr/local/bin/qf`, the manual under
+`/usr/local/man/man1` (also accessible through `/usr/local/share/man`), and
+the MIT license under `/usr/share/licenses/quickfind-linux`.
+Install `man-db` if your system does not already have the `man` command.
+
+Search examples (quote wildcard patterns):
+
+```sh
+qf '*.c' ~/Projects
+qf -i -cf '*.txt' ~/Downloads
+qf --formats
+```
+
+Remove the package and its installed files:
+
+```sh
+sudo pacman -R quickfind-linux
+```
+
+Removal leaves your searched files and archives intact. QF does not create
+configuration or data files. Installation conflicts with an existing manually
+installed `qf` should be resolved before installing; do not use `--overwrite`.
+
+The release script runs the filesystem/archive/terminal regression suite and
+a disposable Arch container check of installation, manual lookup/rendering,
+searching, reinstallation, and complete removal before copying these files.
+
+Ronald C. Bieber wrote the original Quick Find. Spock (OpenAI Codex) implemented
+the native Linux port and this packaging with Ron's direction and review.
